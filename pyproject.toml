@@ -35,8 +35,9 @@ build-backend = "poetry_dynamic_versioning.backend"
 
 [tool.uv]
 # one uv line for CI (setup-uv reads it), the Dockerfile and the pre-commit hook;
-# uv refuses to run with another version, so the three cannot drift apart unnoticed
-required-version = "~=0.13.9"
+# uv refuses to run with a version outside of it, so the three cannot drift apart by a minor version unnoticed;
+# the lower bound must not exceed the uv version of Dependabot, otherwise its security updates fail
+required-version = "~=0.13.7"
 
 [tool.poetry]
 packages = [{ include = "livesync" }]
