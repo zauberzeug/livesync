@@ -33,5 +33,6 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-patch"]
+      - dependency-name: "python" # stays at the minimum version, raise it together with requires-python
     labels:
       - "dependencies"
